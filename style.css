@@ -305,3 +305,7 @@ body { min-height: 100vh; min-height: 100dvh; }
 .est-max { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.06); }
 .est-max-name { flex: 1; }
 .est-max-value { font-weight: 700; color: var(--accent, #3b82f6); }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; }
+.modal-card { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--bg-secondary, #1e293b); border: 1px solid var(--border, rgba(255,255,255,0.1));
+  border-radius: 16px; padding: 20px; width: min(92vw, 420px); max-height: 80vh; overflow-y: auto; z-index: 101; }
