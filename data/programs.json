@@ -1,0 +1,257 @@
+{
+  "name": "4-Day Periodized Strength Program",
+  "description": "Lower/Upper 4-day split with linear periodization over 13 weeks",
+  "phases": [
+    {
+      "name": "Phase 1: Hypertrophy Foundation",
+      "weeks": "1-4",
+      "focus": "Build muscle mass and work capacity",
+      "notes": "Higher reps, controlled tempo. Rest 60-90s on accessories.",
+      "intensity_pct": [
+        70,
+        72,
+        75,
+        78
+      ]
+    },
+    {
+      "name": "Phase 2: Strength Build",
+      "weeks": "5-8",
+      "focus": "Convert hypertrophy to strength",
+      "notes": "Heavier loads. Rest 2-3 min on main lifts.",
+      "intensity_pct": [
+        78,
+        80,
+        83,
+        85
+      ]
+    },
+    {
+      "name": "Phase 3: Maximal Strength",
+      "weeks": "9-12",
+      "focus": "Peak strength and 1RM development",
+      "notes": "Heavy singles/doubles. Rest 3-5 min on main lifts.",
+      "intensity_pct": [
+        85,
+        88,
+        90,
+        92
+      ]
+    },
+    {
+      "name": "Deload & Recovery",
+      "weeks": "13",
+      "focus": "Active recovery and CNS reset",
+      "notes": "50% volume, light intensity. Focus on mobility.",
+      "intensity_pct": [
+        60,
+        60,
+        60,
+        60
+      ]
+    }
+  ],
+  "days": {
+    "day1": {
+      "name": "Lower Power",
+      "focus": "Squat & hinge strength",
+      "main_exercises": [
+        {
+          "id": "squat",
+          "name": "Back Squat",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "id": "rdl",
+          "name": "Romanian Deadlift",
+          "sets": 3,
+          "reps": 8,
+          "rest": 150
+        }
+      ],
+      "accessory_exercises": [
+        {
+          "id": "leg_press",
+          "name": "Leg Press",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90
+        },
+        {
+          "id": "leg_curl",
+          "name": "Lying Leg Curl",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "id": "calf_raise",
+          "name": "Standing Calf Raise",
+          "sets": 4,
+          "reps": 15,
+          "rest": 45
+        },
+        {
+          "id": "plank",
+          "name": "Plank",
+          "sets": 3,
+          "reps": 0,
+          "rest": 45,
+          "duration": 45
+        }
+      ]
+    },
+    "day2": {
+      "name": "Upper Power",
+      "focus": "Bench & row strength",
+      "main_exercises": [
+        {
+          "id": "bench",
+          "name": "Bench Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        },
+        {
+          "id": "barbell_row",
+          "name": "Barbell Row",
+          "sets": 4,
+          "reps": 8,
+          "rest": 150
+        }
+      ],
+      "accessory_exercises": [
+        {
+          "id": "db_shoulder_press",
+          "name": "Seated Dumbbell Press",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90
+        },
+        {
+          "id": "pull_up",
+          "name": "Pull-Up",
+          "sets": 3,
+          "reps": 8,
+          "rest": 120
+        },
+        {
+          "id": "tricep_dip",
+          "name": "Tricep Dip",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "id": "face_pull",
+          "name": "Face Pull",
+          "sets": 3,
+          "reps": 15,
+          "rest": 45
+        }
+      ]
+    },
+    "day3": {
+      "name": "Lower Volume",
+      "focus": "Hypertrophy lower body",
+      "main_exercises": [
+        {
+          "id": "front_squat",
+          "name": "Front Squat",
+          "sets": 3,
+          "reps": 8,
+          "rest": 150
+        },
+        {
+          "id": "conventional_deadlift",
+          "name": "Conventional Deadlift",
+          "sets": 3,
+          "reps": 5,
+          "rest": 180
+        }
+      ],
+      "accessory_exercises": [
+        {
+          "id": "bulgarian_split",
+          "name": "Bulgarian Split Squat",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90
+        },
+        {
+          "id": "hip_thrust",
+          "name": "Barbell Hip Thrust",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90
+        },
+        {
+          "id": "leg_extension",
+          "name": "Leg Extension",
+          "sets": 3,
+          "reps": 15,
+          "rest": 60
+        },
+        {
+          "id": "ab_wheel",
+          "name": "Ab Wheel Rollout",
+          "sets": 3,
+          "reps": 10,
+          "rest": 60
+        }
+      ]
+    },
+    "day4": {
+      "name": "Upper Volume",
+      "focus": "Hypertrophy upper body",
+      "main_exercises": [
+        {
+          "id": "close_grip_bench",
+          "name": "Close-Grip Bench Press",
+          "sets": 3,
+          "reps": 8,
+          "rest": 150
+        },
+        {
+          "id": "overhead_press",
+          "name": "Standing Overhead Press",
+          "sets": 4,
+          "reps": 6,
+          "rest": 180
+        }
+      ],
+      "accessory_exercises": [
+        {
+          "id": "lat_pulldown",
+          "name": "Lat Pulldown",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90
+        },
+        {
+          "id": "cable_row",
+          "name": "Seated Cable Row",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90
+        },
+        {
+          "id": "hammer_curl",
+          "name": "Hammer Curl",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        },
+        {
+          "id": "skull_crusher",
+          "name": "Skull Crusher",
+          "sets": 3,
+          "reps": 12,
+          "rest": 60
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Iron Strength</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="app">
+
+<!-- Setup / Onboarding -->
+<div id="setup-screen" class="screen active">
+<div class="setup-wrap">
+<div class="setup-logo">🏋️</div>
+<h1 class="setup-title">Iron Strength</h1>
+<p class="setup-sub">Periodized strength training — pick your day, do the work. Miss a day? Catch up whenever.</p>
+<form id="profile-form">
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" id="user-name" placeholder="Enter your name" required>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Body Weight (lbs)</label>
+<input type="number" id="user-weight" placeholder="180" required min="80" max="500">
+</div>
+<div class="form-group">
+<label>Age</label>
+<input type="number" id="user-age" placeholder="25" required min="13" max="100">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Gender</label>
+<select id="user-gender" required>
+<option value="">Select...</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Experience Level</label>
+<select id="user-experience" required>
+<option value="">Auto-calculated from your lifts</option>
+<option value="beginner">Beginner</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label>Training Goal</label>
+<select id="user-goal" required>
+<option value="strength">Build Strength</option>
+<option value="hypertrophy">Build Muscle</option>
+<option value="endurance">Muscular Endurance</option>
+<option value="fatloss">Lose Fat</option>
+</select>
+</div>
+<div class="form-group">
+<label>Equipment Access</label>
+<select id="user-equipment" required>
+<option value="full_gym">Full Gym</option>
+<option value="limited">Limited Equipment</option>
+<option value="bodyweight">Bodyweight Only</option>
+<option value="home">Home Gym</option>
+</select>
+</div>
+<h3 style="margin:16px 0 8px">Your 1-Rep Maxes <span style="font-weight:400;font-size:12px;color:var(--text-muted)">(optional — leave blank to estimate)</span></h3>
+<div class="form-row">
+<div class="form-group">
+<label>1RM Squat (lbs)</label>
+<input type="number" id="rm-squat" placeholder="e.g. 275" min="0" step="5">
+</div>
+<div class="form-group">
+<label>1RM Bench Press (lbs)</label>
+<input type="number" id="rm-bench" placeholder="e.g. 185" min="0" step="5">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>1RM Deadlift (lbs)</label>
+<input type="number" id="rm-deadlift" placeholder="e.g. 315" min="0" step="5">
+</div>
+<div class="form-group">
+<label>1RM OHP (lbs)</label>
+<input type="number" id="rm-ohp" placeholder="e.g. 115" min="0" step="5">
+</div>
+</div>
+<button type="submit" class="btn btn-primary btn-lg">Start Training</button>
+</form>
+</div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard-screen" class="screen">
+<div class="top-bar">
+<div>
+<div class="top-bar-title" id="top-name">Welcome</div>
+<div class="top-bar-sub" id="phase-label">Phase 1 — Foundation</div>
+</div>
+<button class="btn btn-secondary" id="btn-install" title="Install app" style="display:none">⬇️</button>
+<button class="btn btn-secondary" id="btn-settings" title="Settings">⚙️</button>
+</div>
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-value" id="stat-week">1</div>
+<div class="stat-label">Week</div>
+</div>
+<div class="stat-card">
+<div class="stat-value" id="stat-streak">0</div>
+<div class="stat-label">Streak</div>
+</div>
+<div class="stat-card">
+<div class="stat-value" id="stat-sessions">0</div>
+<div class="stat-label">Sessions</div>
+</div>
+<div class="stat-card">
+<div class="stat-value" id="stat-experience">—</div>
+<div class="stat-label">Level</div>
+</div>
+</div>
+<div class="section-title">Pick a day to train</div>
+<div id="quick-start-wrap" class="quick-start-card" onclick="showScreen('dashboard-screen')">
+  <div class="qs-title" id="qs-title">🚀 Start Here — today's workout</div>
+  <div class="qs-sub" id="qs-sub">Loading...</div>
+</div>
+<div class="workout-grid" id="workout-grid"></div>
+<div class="section-title">This Week</div>
+<div id="week-grid" class="week-grid"></div>
+</div>
+
+<!-- Workout Detail -->
+<div id="workout-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-dash">← Back</button>
+<div>
+<div class="top-bar-title" id="workout-title">Workout</div>
+<div class="top-bar-sub" id="workout-subtitle"></div>
+</div>
+<div style="width:60px"></div>
+</div>
+<div id="workout-exercises"></div>
+<button class="btn btn-primary btn-lg" id="btn-complete-workout" style="margin-top:16px">Complete Workout</button>
+</div>
+
+<!-- Exercise Detail -->
+<div id="exercise-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-workout">← Back</button>
+<div>
+<div class="top-bar-title" id="exercise-title">Exercise</div>
+<div class="top-bar-sub" id="exercise-subtitle"></div>
+</div>
+<div style="width:60px"></div>
+</div>
+<div id="exercise-detail"></div>
+</div>
+
+<!-- Programs -->
+<div id="programs-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-dash2">← Back</button>
+<div class="top-bar-title">Programs</div>
+<div style="width:60px"></div>
+</div>
+<div class="filter-row">
+<button class="chip active" data-filter="all">All</button>
+<button class="chip" data-filter="current">Current</button>
+<button class="chip" data-filter="beginner">Beginner</button>
+<button class="chip" data-filter="intermediate">Intermediate</button>
+<button class="chip" data-filter="advanced">Advanced</button>
+</div>
+<div id="program-list" class="phase-list"></div>
+</div>
+
+<!-- History -->
+<div id="history-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-dash3">← Back</button>
+<div class="top-bar-title">History</div>
+<div style="width:60px"></div>
+</div>
+<div id="history-list" class="history-list"></div>
+</div>
+
+<!-- 1RM Tracker -->
+<div id="rm-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-dash4">← Back</button>
+<div class="top-bar-title">1RM Tracker</div>
+<div style="width:60px"></div>
+</div>
+<div id="rm-overview"></div>
+<div class="section-title">Log a Lift</div>
+<div class="form-group">
+<label>Exercise</label>
+<select id="rm-exercise-select"></select>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Weight (lbs)</label>
+<input type="number" id="rm-weight-input" placeholder="225" min="0" step="5">
+</div>
+<div class="form-group">
+<label>Reps</label>
+<input type="number" id="rm-reps-input" placeholder="5" min="1" max="30">
+</div>
+</div>
+<button class="btn btn-primary" id="btn-log-rm">Calculate & Log 1RM</button>
+<div class="section-title">Personal Records</div>
+<div id="rm-list" class="rm-list"></div>
+</div>
+
+<!-- Profile / Settings -->
+<div id="profile-screen" class="screen">
+<div class="top-bar">
+<button class="btn btn-secondary btn-sm" id="btn-back-dash5">← Back</button>
+<div class="top-bar-title">Profile</div>
+<div style="width:60px"></div>
+</div>
+<div id="profile-display"></div>
+<div class="form-group">
+<label>Update Body Weight (lbs)</label>
+<input type="number" id="update-weight" min="80" max="500">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>1RM Squat</label>
+<input type="number" id="update-rm-squat" min="0" step="5">
+</div>
+<div class="form-group">
+<label>1RM Bench</label>
+<input type="number" id="update-rm-bench" min="0" step="5">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>1RM Deadlift</label>
+<input type="number" id="update-rm-deadlift" min="0" step="5">
+</div>
+<div class="form-group">
+<label>1RM OHP</label>
+<input type="number" id="update-rm-ohp" min="0" step="5">
+</div>
+</div>
+<button class="btn btn-primary" id="btn-update-profile">Update Profile</button>
+<button class="btn btn-danger" id="btn-reset" style="margin-top:24px">Reset All Data</button>
+</div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
